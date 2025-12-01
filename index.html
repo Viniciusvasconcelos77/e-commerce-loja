@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>Hyguess — Moda Masculina Premium</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Moda masculina premium com estilo, conforto e preço justo.">
+  <link href="https://cptstatic.s3.amazonaws.com/imagens/enviadas/materias/materia28747/moda-masculina-cpt.jpg" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1114; --panel: #171a1f; --text: #e7eaee; --muted: #aeb6c1;
+      --brand: #2f77f1; --accent: #00b894; --danger: #e74c3c; --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box }
+    html, body { margin: 0; background: var(--bg); color: var(--text); font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif }
+    a { color: inherit; text-decoration: none }
+    img { display: block; width: 100%; height: 100%; object-fit: cover }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px }
+
+    /* Topbar */
+    .topbar { background: #12151a; border-bottom: 1px solid #1c2027; color: #c8d0db }
+    .topbar .container { display: flex; align-items: center; justify-content: space-between; height: 36px; font-size: 12px }
+
+    /* Header */
+    header { position: sticky; top: 0; z-index: 100; background: rgba(15,17,20,.75); backdrop-filter: blur(8px); border-bottom: 1px solid #1c2027 }
+    .nav { display: flex; align-items: center; gap: 24px; height: 64px }
+    .brand { font-weight: 700; letter-spacing: .5px }
+    .brand b { color: var(--brand) }
+    .grow { flex: 1 }
+    .menu { display: flex; gap: 16px }
+    .menu a { padding: 10px 12px; border-radius: 8px }
+    .menu a:hover { background: #1e232b }
+    .actions { display: flex; gap: 10px; align-items: center }
+    .btn { padding: 10px 14px; border-radius: 10px; font-weight: 600; background: #22272f; border: 1px solid #313843; color: #dfe6ef; cursor: pointer }
+    .btn.primary { background: var(--brand); border-color: var(--brand); color: white }
+
+    /* Hero */
+    .hero { padding: 56px 0 }
+    .hero .content { display: grid; grid-template-columns: 1.1fr .9fr; gap: 32px; align-items: center }
+    .hero h1 { font-size: 42px; line-height: 1.1; margin: 0 0 12px }
+    .hero p { color: var(--muted); margin: 0 0 20px }
+    .hero .cta { display: flex; gap: 12px }
+    .hero-img { border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid #1c2027 }
+
+    /* Sections */
+    .section { padding: 36px 0 }
+    .section h2 { font-size: 24px; margin: 0 0 8px }
+    .section .mini { color: var(--muted); font-size: 14px; margin: 0 0 16px }
+
+    /* Grids */
+    .grid { display: grid; gap: 16px }
+    .grid.categories { grid-template-columns: repeat(4, 1fr) }
+    .grid.products { grid-template-columns: repeat(4, 1fr) }
+
+    /* Cards */
+    .card { background: var(--panel); border: 1px solid #1c2027; border-radius: 14px; overflow: hidden; box-shadow: var(--shadow) }
+    .card .thumb { height: 180px; background: #101316; display: grid; place-items: center; position: relative }
+    .badge { position: absolute; top: 12px; left: 12px; background: #1b222a; border: 1px solid #2c3440; color: #dfe6ef; padding: 6px 10px; border-radius: 999px; font-size: 12px }
+    .card .body { padding: 14px }
+    .price { display: flex; align-items: baseline; gap: 8px; margin-top: 6px }
+    .price .old { color: #8b929d; text-decoration: line-through; font-size: 14px }
+    .price .current { font-weight: 700 }
+    .rating { color: #f1c40f; font-size: 14px }
+
+    /* Banner */
+    .banner { border-radius: 16px; overflow: hidden; border: 1px solid #1c2027; background: linear-gradient(135deg, #18202a, #131820) }
+    .banner-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; padding: 24px }
+    .banner h3 { margin: 0 0 8px; font-size: 22px }
+    .banner p { margin: 0 0 12px; color: var(--muted) }
+
+    /* Newsletter */
+    .newsletter { background: #12161c; border: 1px solid #1c2027; border-radius: 16px; padding: 24px }
+    .newsletter h3 { margin: 0 0 8px; font-size: 22px }
+    .newsletter p { margin: 0 0 16px; color: var(--muted) }
+    .newsletter .row { display: flex; gap: 12px }
+    .newsletter input { flex: 1; background: #1a1f27; border: 1px solid #242b36; color: #e7eaee; border-radius: 10px; padding: 12px }
+
+    /* Footer */
+    .footer { border-top: 1px solid #1c2027; padding: 32px 0; color: var(--muted) }
+    .footer .cols { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 24px }
+    .footer h4 { color: var(--text); margin: 0 0 10px; font-size: 14px }
+    .footer a { color: #cfd6e2 }
+
+    @media (max-width: 900px) {
+      .hero .content { grid-template-columns: 1fr }
+      .grid.categories, .grid.products { grid-template-columns: repeat(2, 1fr) }
+      .footer .cols { grid-template-columns: 1fr 1fr }
+      .banner-inner { grid-template-columns: 1fr }
+    }
+    @media (max-width: 540px) {
+      .grid.categories, .grid.products { grid-template-columns: 1fr }
+      .actions { display: none }
+    }
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container">
+      <div>Frete grátis acima de R$ 299</div>
+      <div>Troca fácil em 30 dias</div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">Hy<b>guess</b></div>
+      <nav class="menu">
+        <a href="#">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+      <div class="grow"></div>
+      <div class="actions">
+        <a class="btn" href="#login">Entrar</a>
+        <a class="btn" href="#carrinho">Carrinho (<span id="cart-count">0</span>)</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container content">
+      <div>
+        <h1>Estilo que define você</h1>
+        <p>Moda masculina premium com peças que combinam conforto, qualidade e personalidade — do casual ao social.</p>
+        <div class="cta">
+          <a class="btn primary" href="#produtos">Ver coleção</a>
+          <a class="btn" href="#categorias">Explorar categorias</a>
+        </div>
+        <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:12px; margin-top: 16px">
+          <div class="card" style="padding:14px">
+            <strong>Frete grátis</strong>
+            <p style="margin:6px 0 0; color:var(--muted)">Acima de R$ 299 em todo Brasil</p>
+          </div>
+          <div class="card" style="padding:14px">
+            <strong>Compra segura</strong>
+            <p style="margin:6px 0 0; color:var(--muted)">Pagamentos protegidos</p>
+          </div>
+          <div class="card" style="padding:14px">
+            <strong>Troca fácil</strong>
+            <p style="margin:6px 0 0; color:var(--muted)">30 dias para trocar</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://www.homemsa.com.br/wp-content/uploads/2024/12/a-evolucao-da-moda-masculina.jpg" alt="Moda masculina">
+      </div>
+    </div>
+  </section>
+
+  <!-- Categorias -->
+  <section id="categorias" class="section">
+    <div class="container">
+      <h2>Categorias</h2>
+      <p class="mini">Descubra o que combina com seu estilo.</p>
+      <div class="grid categories">
+        <div class="card">
+          <div class="thumb"><span class="badge">45 produtos</span><img src="https://berzerk.com.br/cdn/shop/files/LEGDAY_1000x.jpg?v=1745076484" alt="Camisetas"></div>
+          <div class="body"><strong>Camisetas</strong></div>
+        </div>
+        <div class="card">
+          <div class="thumb"><span class="badge">38 produtos</span><img src="https://cdn.awsli.com.br/2500x2500/2583/2583374/produto/336936568/96147a35f6383c494f1da72cafe758af-9sz8nqzrho.jpeg" alt="Calças"></div>
+          <div class="body"><strong>Calças</strong></div>
+        </div>
+        <div class="card">
+          <div class="thumb"><span class="badge">32 produtos</span><img src="https://torratorra.vteximg.com.br/arquivos/ids/2099963-960-1200/27121003049504.jpg?v=638745330935270000" alt="Camisas"></div>
+          <div class="body"><strong>Camisas</strong></div>
+        </div>
+        <div class="card">
+          <div class="thumb"><span class="badge">24 produtos</span><img src="https://static.netshoes.com.br/produtos/jaqueta-bomber-esportiva-abstract-fitness-academia-baseball-script-abs/06/S0P-05A7-006/S0P-05A7-006_zoom1.jpg?ts=1759849832&ims=1088x" alt="Jaquetas"></div>
+          <div class="body"><strong>Jaquetas</strong></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Banner promocional -->
+  <section class="section">
+    <div class="container banner">
+      <div class="banner-inner">
+        <div>
+          <h3>Semana do básico premium</h3>
+          <p>Camisetas e polos com 30% OFF. Qualidade que dura, conforto que surpreende.</p>
+          <div style="display:flex; gap:10px">
+            <a class="btn primary" href="#produtos">Comprar agora</a>
+            <a class="btn" href="#sobre">Saiba mais</a>
+          </div>
+        </div>
+        <div style="border-radius: 12px; overflow: hidden; border: 1px solid #1c2027">
+          <img src="https://www.revanche.com.br/media/catalog/product/cache/8e5872966dd88cc0e998d2d2c4eec43a/1/1/113888_7_.jpg" alt="Promoção">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Produtos em destaque -->
+  <section id="produtos" class="section">
+    <div class="container">
+      <h2>Produtos em destaque</h2>
+      <p class="mini">Selecionados especialmente para você.</p>
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom: 12px">
+        <input id="search" placeholder="Buscar produtos..." style="flex:1; padding:10px 12px; background:#1a1f27; border:1px solid #242b36; color:#e7eaee; border-radius:10px">
+        <button class="btn" onclick="sortByPrice(true)">Menor preço</button>
+        <button class="btn" onclick="sortByPrice(false)">Maior preço</button>
+      </div>
+      <div class="grid products" id="products-grid"></div>
+    </div>
+  </section>
+
+  <!-- Novidades -->
+  <section class="section">
+    <div class="container">
+      <h2>Novidades</h2>
+      <p class="mini">Lançamentos que acabaram de chegar.</p>
+      <div class="grid products" id="new-grid"></div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="section">
+    <div class="container newsletter">
+      <h3>Receba novidades e promoções</h3>
+      <p>Assine nossa newsletter e ganhe 10% OFF na primeira compra.</p>
+      <div class="row">
+        <input id="newsletter-email" type="email" placeholder="Seu e-mail">
+        <button class="btn primary" onclick="subscribe()">Inscrever-se</button>
+      </div>
+      <p id="newsletter-msg" style="margin-top:10px; color: var(--muted)"></p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container cols">
+      <div>
+        <h4>Hyguess</h4>
+        <p>Moda masculina de qualidade com estilo e conforto. As melhores marcas e tendências para o homem moderno.</p>
+      </div>
+      <div>
+        <h4>Links rápidos</h4>
+        <ul style="list-style:none; padding:0; margin:0">
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#categorias">Categorias</a></li>
+          <li><a href="#contato">Contato</a></li>
+          <li><a href="#privacidade">Política de privacidade</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Atendimento</h4>
+        <p>(19) 99670-3748<br>contato@hyguess.com.br<br>Seg–Sex: 9h às 18h</p>
+      </div>
+      <div>
+        <h4>Redes sociais</h4>
+        <p><a href="#">Instagram</a> · <a href="#">Facebook</a> · <a href="#">TikTok</a></p>
+      </div>
+    </div>
+    <div class="container" style="margin-top:16px">
+      <small>© 2025 Hyguess. Todos os direitos reservados.</small>
+    </div>
+  </footer>
+
+  <script>
+    const products = [
+      { id: 1, name: 'Calça Jeans Slim Fit Premium', old: 299.90, price: 199.90, rating: 4.8, reviews: 127, img: 'https://images.unsplash.com/photo-1542272605-0d6cfb5050ba?q=80&w=1200&auto=format&fit=crop', discount: 33 },
+      { id: 2, name: 'Camisa Social Algodão Egípcio', old: 229.90, price: 149.90, rating: 4.9, reviews: 203, img: 'https://images.unsplash.com/photo-1520975916090-3105956dac38?q=80&w=1200&auto=format&fit=crop', discount: 35 },
+      { id: 3, name: 'Camiseta Básica Premium Cotton', old: 119.90, price: 79.90, rating: 4.7, reviews: 341, img: 'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?q=80&w=1200&auto=format&fit=crop', discount: 33 },
+      { id: 4, name: 'Jaqueta Jeans Destroyed', old: 449.90, price: 299.90, rating: 4.9, reviews: 156, img: 'https://images.unsplash.com/photo-1490481651871-4af26fba9b5b?q=80&w=1200&auto=format&fit=crop', discount: 33 }
+    ];
+
+    const newArrivals = [
+      { id: 5, name: 'Polo Pima Comfort', old: 199.90, price: 149.90, rating: 4.6, reviews: 88, img: 'https://images.unsplash.com/photo-1520975772519-d8f0bd0d1502?q=80&w=1200&auto=format&fit=crop', discount: 25 },
+      { id: 6, name: 'Bermuda Sarja Clássica', old: 169.90, price: 129.90, rating: 4.5, reviews: 64, img: 'https://images.unsplash.com/photo-1489865235885-2a84d3a859cf?q=80&w=1200&auto=format&fit=crop', discount: 24 },
+      { id: 7, name: 'Mocassim Couro Macio', old: 399.90, price: 329.90, rating: 4.7, reviews: 51, img: 'https://images.unsplash.com/photo-1533867626154-1f0fef4b5a54?q=80&w=1200&auto=format&fit=crop', discount: 18 },
+      { id: 8, name: 'Cinto Couro Minimal', old: 129.90, price: 99.90, rating: 4.4, reviews: 73, img: 'https://images.unsplash.com/photo-1582979512211-7e6c6b48a040?q=80&w=1200&auto=format&fit=crop', discount: 23 }
+    ];
+
+    const cart = new Map();
+
+    function formatBRL(n) {
+      return n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function productCard(p) {
+      return `
+        <div class="card">
+          <div class="thumb">
+            <span class="badge">-${p.discount}%</span>
+            <img src="${p.img}" alt="${p.name}">
+          </div>
+          <div class="body">
+            <strong>${p.name}</strong>
+            <div class="rating">★ ${p.rating} (${p.reviews})</div>
+            <div class="price">
+              <span class="old">${formatBRL(p.old)}</span>
+              <span class="current">${formatBRL(p.price)}</span>
+            </div>
+            <div style="margin-top:10px; display:flex; gap:8px">
+              <a class="btn" href="#produto-${p.id}">Ver produto</a>
+              <button class="btn primary" onclick="addToCart(${p.id})">Adicionar</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGrid(elId, list) {
+      const el = document.getElementById(elId);
+      el.innerHTML = list.map(productCard).join('');
+    }
+
+    function addToCart(id) {
+      const qty = cart.get(id) || 0;
+      cart.set(id, qty + 1);
+      document.getElementById('cart-count').textContent = Array.from(cart.values()).reduce((a,b)=>a+b,0);
+    }
+
+    function sortByPrice(asc = true) {
+      const sorted = [...products].sort((a, b) => asc ? a.price - b.price : b.price - a.price);
+      renderGrid('products-grid', sorted);
+    }
+
+    document.getElementById('search').addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase();
+      const filtered = products.filter(p => p.name.toLowerCase().includes(q));
+      renderGrid('products-grid', filtered);
+    });
+
+    function subscribe() {
+      const email = document.getElementById('newsletter-email').value.trim();
+      const msg = document.getElementById('newsletter-msg');
+      if (!email || !email.includes('@')) {
+        msg.textContent = 'Digite um e-mail válido.';
+        return;
+      }
+      msg.textContent = 'Obrigado! Você está inscrito.';
+      document.getElementById('newsletter-email').value = '';
+    }
+
+    // Inicialização
+    renderGrid('products-grid', products);
+    renderGrid('new-grid', newArrivals);
+  </script>
+</body>
+</html>
